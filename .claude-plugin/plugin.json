@@ -1,0 +1,13 @@
+{
+  "name": "build-liquid-glass",
+  "version": "1.0.0",
+  "description": "Build Apple-style Liquid Glass UI in CSS and SVG, React (Liqui) and SwiftUI, with the design rules for where glass belongs",
+  "author": {
+    "name": "Liquid Glass Design",
+    "url": "https://liquidglassdesign.com"
+  },
+  "homepage": "https://liquidglassdesign.com",
+  "repository": "https://github.com/leefanv/build-liquid-glass",
+  "license": "MIT",
+  "keywords": ["liquid-glass", "glassmorphism", "backdrop-filter", "feDisplacementMap", "react", "swiftui", "ios-26", "ios-27"]
+}

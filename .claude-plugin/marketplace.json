@@ -1,0 +1,17 @@
+{
+  "name": "liquid-glass-design",
+  "description": "Agent skills from Liquid Glass Design (liquidglassdesign.com)",
+  "owner": {
+    "name": "Liquid Glass Design",
+    "url": "https://liquidglassdesign.com"
+  },
+  "plugins": [
+    {
+      "name": "build-liquid-glass",
+      "source": "./",
+      "description": "Build Apple-style Liquid Glass UI in CSS and SVG, React (Liqui) and SwiftUI, with the design rules for where glass belongs",
+      "category": "design",
+      "tags": ["liquid-glass", "css", "svg", "react", "swiftui", "ios-26", "ios-27", "design"]
+    }
+  ]
+}
