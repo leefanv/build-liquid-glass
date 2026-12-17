@@ -1,6 +1,6 @@
 {
   "name": "build-liquid-glass",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Build Apple-style Liquid Glass UI in CSS and SVG, React (Liqui) and SwiftUI, with the design rules for where glass belongs",
   "author": {
     "name": "Liquid Glass Design",

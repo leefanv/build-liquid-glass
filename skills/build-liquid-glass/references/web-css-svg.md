@@ -141,6 +141,8 @@ const wantsSolid = matchMedia(
 
 let defs;
 let filterCount = 0;
+const applied = new WeakMap(); // element -> size and optics of its current map
+const pending = new WeakMap(); // element -> the refract() call allowed to finish
 
 function filterFor(el) {
   if (!defs) {
@@ -187,7 +189,11 @@ async function refract(el) {
   const radius = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2);
   const bezel = Number(el.dataset.bezel ?? 24);
   const scale = Number(el.dataset.scale ?? 60);
+  const key = `${w}x${h}x${radius}x${bezel}x${scale}`;
+  if (applied.get(el) === key) return; // same shape: keep the current map
 
+  const run = {};
+  pending.set(el, run);
   const filter = filterFor(el);
   const url = makeDisplacementMap(w, h, radius, bezel);
   // Decode first: while feImage decodes, Chromium treats the whole
@@ -195,6 +201,9 @@ async function refract(el) {
   const probe = new Image();
   probe.src = url;
   await probe.decode();
+  // A settings change or a newer resize may have landed while decoding.
+  if (pending.get(el) !== run) return;
+  applied.set(el, key);
 
   const [image, displace] = filter.children;
   image.setAttribute("width", w);
@@ -206,6 +215,8 @@ async function refract(el) {
 }
 
 function unrefract(el) {
+  pending.delete(el);
+  applied.delete(el);
   el.style.backdropFilter = "";
   el.classList.remove("is-refracting");
 }
@@ -217,7 +228,8 @@ function applyTier() {
   }
 }
 
-// Regenerate only when the shape changes, debounced.
+// Regenerate only when the shape changes, debounced. refract() skips
+// elements whose size and optics are unchanged.
 let resizeTimer;
 const resizeObserver = new ResizeObserver(() => {
   clearTimeout(resizeTimer);
@@ -231,7 +243,7 @@ wantsSolid.addEventListener("change", applyTier);
 
 Markup: `<div class="glass" data-refract data-bezel="24" data-scale="70">…</div>`. Any element with `data-refract` and a `backdrop-filter` blur of its own can refract; elements without it stay on tier 1.
 
-Why the switch is a script and not CSS: `url()` is part of `backdrop-filter`'s grammar, so `@supports (backdrop-filter: url(#x))` and `CSS.supports()` pass in Safari and Firefox, which then draw nothing. Safari goes further and drops the whole `backdrop-filter` value when it contains an SVG reference, so a single declaration like `backdrop-filter: blur(12px) url(#glass)` leaves Safari users with no blur at all. `navigator.userAgentData` exists only in Chromium, so the brand check is cheap and accurate enough. Every browser on iPhone and iPad is WebKit, apart from the alternative engines Apple allows in the EU, so Chrome on iOS cannot refract the backdrop either.
+Why the switch is a script and not CSS: `url()` is part of `backdrop-filter`'s grammar, so `@supports (backdrop-filter: url(#x))` and `CSS.supports()` pass in Safari and Firefox, which then draw nothing. Safari goes further and drops the whole `backdrop-filter` value when it contains an SVG reference, so a single declaration like `backdrop-filter: blur(12px) url(#glass)` leaves Safari users with no blur at all. `navigator.userAgentData` exists only in Chromium, so the brand check is cheap and accurate enough. Every browser on iPhone and iPad is WebKit, apart from the alternative engines Apple allows in the EU and, since iOS 26.2, in Japan, so Chrome on iOS normally cannot refract the backdrop either.
 
 The map costs one pass over every pixel of the element. It is fine for buttons, bars and cards. For a full-screen surface, generate it at half resolution and scale the `feImage` up.
 
@@ -372,7 +384,7 @@ Safari's private `-apple-visual-effect: -apple-system-glass-material` is sometim
 - WebKit bug 245510: https://bugs.webkit.org/show_bug.cgi?id=245510
 - WebKit PRs: https://github.com/WebKit/WebKit/pull/68614, https://github.com/WebKit/WebKit/pull/68613
 - Mozilla bugs 1972363 and 1961378: https://bugzilla.mozilla.org/show_bug.cgi?id=1961378
-- Apple, alternative browser engines in the EU: https://developer.apple.com/support/alternative-browser-engines/
+- Apple, alternative browser engines in the EU and in Japan: https://developer.apple.com/support/alternative-browser-engines/, https://developer.apple.com/support/alternative-browser-engines-jp/
 - Sam Asante, liquid-glass browser notes: https://github.com/samasante/liquid-glass/blob/main/BROWSERS.md
 - Aave, "Building Glass for the Web": https://aave.com/design/building-glass-for-the-web
 - alastair.is on `-apple-visual-effect`: https://alastair.is/apple-has-a-private-css-property-to-add-liquid-glass-effects-to-web-content/

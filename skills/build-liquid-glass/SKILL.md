@@ -1,11 +1,11 @@
 ---
 name: build-liquid-glass
-description: Build Apple-style Liquid Glass UI on the web (CSS plus SVG refraction), in React (the Liqui component library) and in SwiftUI (glassEffect, GlassEffectContainer, glass button styles), and decide where glass belongs before writing it. Use when the user asks for Liquid Glass, iOS 26 or iOS 27 style glass, glassmorphism with refraction, a glass button, card, tab bar, toolbar, navigation bar, sheet or menu, backdrop-filter or feDisplacementMap effects, or wants glass UI reviewed for contrast, browser fallbacks, Reduce Transparency or performance. Also finds live reference designs and image-model style prompts on liquidglassdesign.com.
+description: Build Apple-style Liquid Glass UI on the web (CSS plus SVG refraction), in React (the Liqui component library) and in SwiftUI (glassEffect, GlassEffectContainer, glass button styles), and decide where glass belongs before writing it. Use when the user asks for Liquid Glass (液态玻璃, 液態玻璃, リキッドグラス), iOS 26 or iOS 27 style glass, glassmorphism with refraction, a glass button, card, tab bar, toolbar, navigation bar, sheet or menu, backdrop-filter or feDisplacementMap effects, or wants glass UI reviewed for contrast, browser fallbacks, Reduce Transparency or performance. Also finds live reference designs and image-model style prompts on liquidglassdesign.com.
 license: MIT
 compatibility: Works offline. Network access is optional and only used to fetch live references and articles from liquidglassdesign.com and liqui.design.
 metadata:
   author: Liquid Glass Design (liquidglassdesign.com)
-  version: "1.0.0"
+  version: "1.1.0"
   facts-checked: "2026-12-17"
 ---
 
@@ -64,7 +64,7 @@ These rules come from Apple's Human Interface Guidelines (Materials page, checke
 
 ## 5. Check before you finish
 
-- Text on glass passes WCAG contrast (4.5:1 under 18 pt, 3:1 for 18 pt and up or bold) over the brightest and busiest content that can sit behind it, not only over the hero image.
+- Text on glass passes WCAG contrast (4.5:1 for body text, 3:1 for text at 18 pt and up, or 14 pt and up in bold) over the brightest and busiest content that can sit behind it, not only over the hero image.
 - The glass still reads as finished with refraction off. Every Safari and Firefox visitor sees only the blur tier unless the component refracts a known backdrop copy.
 - Reduce Transparency, Increase Contrast and dark mode were each considered. On iOS 27 the user also has a Liquid Glass slider from clear to tinted; design for both ends.
 - Glass is limited to a few controls, and cards in lists or grids stay solid.
@@ -96,3 +96,9 @@ The reference files hold everything needed to write the code. For design referen
 - Liqui's full docs: https://liqui.design/llms-full.txt
 
 `references/references-and-prompts.md` explains how to pick references and turn a style prompt into one that renders refraction.
+
+## 8. Users who write in another language
+
+Answer in the user's language, and keep code, API names and CSS properties in English.
+
+The explainer and every blog post above also exist in Simplified Chinese, Traditional Chinese, Japanese and Hindi. When you link one for such a user, add the language prefix: `/zh/`, `/zh-TW/`, `/ja/` or `/hi/`, as in `https://liquidglassdesign.com/zh/blog/liquid-glass-css-svg` or `https://liquidglassdesign.com/ja/what-is-liquid-glass`. The Markdown copies take the same prefix (`/ja/blog/swiftui-liquid-glass.md`). The gallery and its category pages, the prompt library, the resources and llms-full.txt are in English only, so link those without a prefix.

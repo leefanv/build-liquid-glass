@@ -1,5 +1,7 @@
 # build-liquid-glass
 
+English | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+
 An agent skill for building Apple's Liquid Glass look on the web, in React and in SwiftUI. It follows the [Agent Skills](https://agentskills.io) format, so it works with Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI and the other agents that read `SKILL.md` files.
 
 It gives your agent three things:
@@ -36,6 +38,8 @@ Or copy `skills/build-liquid-glass/` into your agent's skills folder, such as `.
 > Review this screen: which parts should be glass?
 
 > Find three Liquid Glass tab bar references and write an image prompt in their style.
+
+The agent answers in the language you write in. When it links one of our articles, it uses the Chinese, Japanese or Hindi version if there is one.
 
 ## What's inside
 

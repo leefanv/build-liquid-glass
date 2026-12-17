@@ -35,7 +35,7 @@ Cards that float above everything can be glass: notifications, a single card ove
 
 ## Contrast and accessibility
 
-- WCAG AA as used by Apple's Accessibility Inspector: 4.5:1 for text up to 17 pt, 3:1 for 18 pt and larger or bold text. Non-text parts that identify a control need 3:1.
+- WCAG AA as used by Apple's Accessibility Inspector: 4.5:1 for body text, 3:1 for text at 18 pt and larger, or 14 pt and larger in bold. Non-text parts that identify a control need 3:1.
 - Measure against the lightest pixel behind the text after blur, on the brightest content that can realistically sit behind it, not the hero image in the mockup.
 - Keep the area behind numbers and paragraphs close to solid and let the background show at the edges. A near-opaque inner panel for the figures with glass only on the action row works well in dashboards.
 - Use system label colors on materials. The HIG warns against quaternary label colors on thin and ultra-thin materials.
